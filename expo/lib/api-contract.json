@@ -1,0 +1,590 @@
+{
+  "apiVersion": 1,
+  "unknownEnumValue": "__unknown__",
+  "operations": [
+    {
+      "name": "createOrder",
+      "method": "POST",
+      "path": "/api/public/orders",
+      "file": "src/routes/api/public/orders.ts",
+      "summary": "Places one order that can hold dishes from several restaurants; prices come from the menu.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "items": {
+            "minItems": 1,
+            "maxItems": 40,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "dishId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 20
+                }
+              },
+              "required": [
+                "dishId",
+                "quantity"
+              ]
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "subtotal": {
+            "type": "number"
+          },
+          "deliveryTotal": {
+            "type": "number"
+          },
+          "total": {
+            "type": "number"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "dishId": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "number"
+                },
+                "quantity": {
+                  "type": "number"
+                },
+                "restaurantId": {
+                  "type": "string"
+                },
+                "restaurantName": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "dishId",
+                "name",
+                "price",
+                "quantity",
+                "restaurantId",
+                "restaurantName"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "subtotal",
+          "deliveryTotal",
+          "total",
+          "items",
+          "createdAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "createReview",
+      "method": "POST",
+      "path": "/api/public/dishes/$dishId/reviews",
+      "file": "src/routes/api/public/dishes.$dishId.reviews.ts",
+      "summary": "Posts the signed-in customer's rating and review of a dish.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "dishId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "rating": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "authorName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "photoPaths": {
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        },
+        "required": [
+          "dishId",
+          "rating",
+          "body",
+          "authorName",
+          "photoPaths"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "authorName": {
+            "type": "string"
+          },
+          "rating": {
+            "type": "number"
+          },
+          "body": {
+            "type": "string"
+          },
+          "photoUrls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "isSample": {
+            "type": "boolean"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          }
+        },
+        "required": [
+          "id",
+          "authorName",
+          "rating",
+          "body",
+          "photoUrls",
+          "isSample",
+          "createdAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "createReviewPhotoUploads",
+      "method": "POST",
+      "path": "/api/public/review-photo-uploads",
+      "file": "src/routes/api/public/review-photo-uploads.ts",
+      "summary": "Gives the signed-in customer one upload address per review photo, in their own folder.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "contentTypes": {
+            "minItems": 1,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "image/jpeg",
+                "image/png",
+                "image/webp",
+                "image/heic"
+              ]
+            }
+          }
+        },
+        "required": [
+          "contentTypes"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "uploads": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "uploadUrl": {
+                  "type": "string"
+                },
+                "contentType": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "uploadUrl",
+                "contentType"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "uploads"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getCatalog",
+      "method": "GET",
+      "path": "/api/public/catalog",
+      "file": "src/routes/api/public/catalog.ts",
+      "summary": "Every restaurant with its menu and each dish's rating.",
+      "public": true,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "restaurants": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "cuisine": {
+                  "type": "string"
+                },
+                "etaMinutes": {
+                  "type": "number"
+                },
+                "deliveryFee": {
+                  "type": "number"
+                },
+                "ratingAverage": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "reviewCount": {
+                  "type": "number"
+                },
+                "dishes": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "restaurantId": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "price": {
+                        "type": "number"
+                      },
+                      "isVeg": {
+                        "type": "boolean"
+                      },
+                      "ratingAverage": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "reviewCount": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "restaurantId",
+                      "name",
+                      "description",
+                      "price",
+                      "isVeg",
+                      "ratingAverage",
+                      "reviewCount"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "cuisine",
+                "etaMinutes",
+                "deliveryFee",
+                "ratingAverage",
+                "reviewCount",
+                "dishes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "restaurants"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listDishReviews",
+      "method": "GET",
+      "path": "/api/public/dishes/$dishId/reviews",
+      "file": "src/routes/api/public/dishes.$dishId.reviews.ts",
+      "summary": "A dish's rating summary and its newest reviews, with their photos.",
+      "public": true,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "dishId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "dishId"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "summary": {
+            "type": "object",
+            "properties": {
+              "average": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "count": {
+                "type": "number"
+              },
+              "histogram": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "required": [
+              "average",
+              "count",
+              "histogram"
+            ],
+            "additionalProperties": false
+          },
+          "reviews": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "authorName": {
+                  "type": "string"
+                },
+                "rating": {
+                  "type": "number"
+                },
+                "body": {
+                  "type": "string"
+                },
+                "photoUrls": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "isSample": {
+                  "type": "boolean"
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                }
+              },
+              "required": [
+                "id",
+                "authorName",
+                "rating",
+                "body",
+                "photoUrls",
+                "isSample",
+                "createdAt"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "summary",
+          "reviews"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listMyOrders",
+      "method": "GET",
+      "path": "/api/public/orders",
+      "file": "src/routes/api/public/orders.ts",
+      "summary": "The signed-in customer's orders, newest first.",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "orders": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "subtotal": {
+                  "type": "number"
+                },
+                "deliveryTotal": {
+                  "type": "number"
+                },
+                "total": {
+                  "type": "number"
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "dishId": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "price": {
+                        "type": "number"
+                      },
+                      "quantity": {
+                        "type": "number"
+                      },
+                      "restaurantId": {
+                        "type": "string"
+                      },
+                      "restaurantName": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "dishId",
+                      "name",
+                      "price",
+                      "quantity",
+                      "restaurantId",
+                      "restaurantName"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                }
+              },
+              "required": [
+                "id",
+                "status",
+                "subtotal",
+                "deliveryTotal",
+                "total",
+                "items",
+                "createdAt"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "orders"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "sources": {
+    "expo/lib/api-version.ts": "sha256:bbc28bb4d07a1e7199dd69f190bbfaac8cdd318c897aebaf1647153f5536ce16",
+    "src/integrations/auth/setup.ts": "sha256:8c1ecff62a37f38631cc2e2a6e571e2d106c6408a867cb5b00f0759ae98fe3de",
+    "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
+    "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
+    "src/lib/api-schemas/quickbite.ts": "sha256:3753eab8f635e52c30b2bbfbf97564e1578a4ec4837a0b72b47051db9b8995f1",
+    "src/lib/auth-api.server.ts": "sha256:bd521db00ca8bf8fa889a4535dd45f6009f5f748d2a21471807f9218712070f8",
+    "src/lib/order-totals.ts": "sha256:7a2665a49d40c96ac7c9b1c8a665f06b0f763d336ad182cb221fb9be8ebbf124",
+    "src/routes/api/public/catalog.ts": "sha256:1a36b2b50d599fb24dfcc38463bdb4daf2d9d0de96adb20a14685819f90d189a",
+    "src/routes/api/public/dishes.$dishId.reviews.ts": "sha256:fd8fd09f4300549d7827cdb687445a9803ede29d673232bece3de5ae16b8b21b",
+    "src/routes/api/public/orders.ts": "sha256:ef07afef95b37b27b7d5f100f697fcf7fff3b8dac0c52f7e78c8e065e7292d6e",
+    "src/routes/api/public/review-photo-uploads.ts": "sha256:543a06bb2db323c6f9047b06df29b94847425cf44430b85f056644e7ae1901fe",
+    "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b"
+  }
+}

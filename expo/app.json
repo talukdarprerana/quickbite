@@ -1,0 +1,45 @@
+{
+  "expo": {
+    "name": "QuickBite",
+    "slug": "p293a9f5558255ef1a1868864e5e57f85",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "p293a9f5558255ef1a1868864e5e57f85",
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
+    "ios": {
+      "supportsTablet": false,
+      "requireFullScreen": true,
+      "bundleIdentifier": "app.quickbiteroyalfeast.fbg672"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "./plugins/lovable-android-min-sdk",
+      "expo-router",
+      "expo-asset",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-image",
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "QuickBite opens your photo library so you can attach pictures of your food to a review.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ]
+    ],
+    "android": {
+      "package": "app.quickbiteroyalfeast.fbg672"
+    }
+  }
+}
